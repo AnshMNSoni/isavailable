@@ -1,6 +1,6 @@
 {
   "name": "isavailable",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Open-source browser extension to check project-name availability across domains, GitHub, package registries, Wikipedia, and social platforms.",
   "license": "MIT",
   "type": "module",
