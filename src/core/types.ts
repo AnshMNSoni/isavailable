@@ -3,6 +3,7 @@ export type AvailabilityStatus = 'taken' | 'likely_available' | 'uncertain';
 export type CheckMethod =
   | 'direct_api'
   | 'rdap'
+  | 'dns'
   | 'search_api'
   | 'manual_only';
 

@@ -12,6 +12,7 @@ const STATUS_LABELS: Record<AvailabilityStatus, string> = {
 const METHOD_LABELS: Record<CheckMethod, string> = {
   direct_api: 'Direct API',
   rdap: 'RDAP',
+  dns: 'DNS',
   search_api: 'Search API',
   manual_only: 'Manual',
 };
@@ -21,12 +22,15 @@ const orchestrator = new CheckOrchestrator(checkers);
 
 const form = document.getElementById('search-form') as HTMLFormElement;
 const input = document.getElementById('name-input') as HTMLInputElement;
+const cancelBtn = document.getElementById('cancel-btn') as HTMLButtonElement;
+const copyBtn = document.getElementById('copy-btn') as HTMLButtonElement;
 const statusBar = document.getElementById('status-bar') as HTMLDivElement;
 const resultsEl = document.getElementById('results') as HTMLElement;
 
 const rowElements = new Map<string, HTMLDivElement>();
 const currentResults = new Map<string, CheckResult>();
 let activeRunId = 0;
+let lastQuery = '';
 
 function formatTime(iso: string): string {
   const date = new Date(iso);
@@ -134,26 +138,79 @@ function renderResultRow(result: CheckResult): void {
   row.append(top, summary, meta);
 }
 
+function cancelCurrentSearch(): void {
+  activeRunId++;
+  orchestrator.cancelActive();
+  cancelBtn.hidden = true;
+}
+
+cancelBtn.addEventListener('click', () => {
+  cancelCurrentSearch();
+  statusBar.hidden = false;
+  statusBar.textContent = 'Search cancelled.';
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && !cancelBtn.hidden) {
+    cancelCurrentSearch();
+    statusBar.hidden = false;
+    statusBar.textContent = 'Search cancelled.';
+  }
+});
+
+copyBtn.addEventListener('click', async () => {
+  if (currentResults.size === 0) return;
+  const lines = [`# isavailable: ${lastQuery}`, ''];
+  for (const checker of checkers) {
+    const res = currentResults.get(checker.id);
+    if (!res) continue;
+    const status = STATUS_LABELS[res.status];
+    const linkPart = res.url ? ` (${res.url})` : '';
+    lines.push(`- **${res.platformName}**: ${status} — ${res.summary}${linkPart}`);
+  }
+  try {
+    await navigator.clipboard.writeText(lines.join('\n'));
+    copyBtn.textContent = 'Copied!';
+    setTimeout(() => {
+      copyBtn.textContent = 'Copy summary';
+    }, 1500);
+  } catch {
+    copyBtn.textContent = 'Copy failed';
+  }
+});
+
 form.addEventListener('submit', (event) => {
   event.preventDefault();
   const normalized = normalizeProjectName(input.value);
   if (!normalized) {
     statusBar.hidden = false;
     statusBar.textContent = 'Enter a valid project name to check.';
+    copyBtn.hidden = true;
+    cancelBtn.hidden = true;
     resultsEl.replaceChildren();
     return;
   }
 
   const runId = ++activeRunId;
+  lastQuery = normalized.trimmed;
+  cancelBtn.hidden = false;
+  copyBtn.hidden = true;
   renderPendingRows();
   updateStatusBar();
 
-  void orchestrator.run(normalized.trimmed, {
-    onResult(result) {
-      if (runId !== activeRunId) return;
-      currentResults.set(result.platformId, result);
-      renderResultRow(result);
-      updateStatusBar();
-    },
-  });
+  void orchestrator
+    .run(normalized.trimmed, {
+      onResult(result) {
+        if (runId !== activeRunId) return;
+        currentResults.set(result.platformId, result);
+        renderResultRow(result);
+        updateStatusBar();
+        copyBtn.hidden = currentResults.size === 0;
+      },
+    })
+    .finally(() => {
+      if (runId === activeRunId) {
+        cancelBtn.hidden = true;
+      }
+    });
 });

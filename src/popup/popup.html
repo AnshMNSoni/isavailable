@@ -25,9 +25,17 @@
           autofocus
         />
         <button id="check-btn" type="submit">Check</button>
+        <button id="cancel-btn" type="button" class="btn-secondary" hidden>
+          Cancel
+        </button>
       </form>
 
-      <div id="status-bar" class="status-bar" hidden></div>
+      <div class="status-row">
+        <div id="status-bar" class="status-bar" hidden></div>
+        <button id="copy-btn" type="button" class="btn-link" hidden>
+          Copy summary
+        </button>
+      </div>
 
       <section id="results" class="results" aria-live="polite"></section>
 

@@ -24,6 +24,7 @@
     "https://rdap.publicinterestregistry.org/*",
     "https://pubapi.registry.google/*",
     "https://rdap.identitydigital.services/*",
+    "https://dns.google/*",
     "https://api.github.com/*",
     "https://registry.npmjs.org/*",
     "https://pypi.org/*",

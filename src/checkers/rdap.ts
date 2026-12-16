@@ -159,14 +159,7 @@ export class RdapDomainChecker implements PlatformChecker {
     }
 
     if (!baseUrl) {
-      return {
-        platformId: this.id,
-        platformName: this.name,
-        status: 'uncertain',
-        method: this.method,
-        summary: `No authoritative RDAP service listed in IANA bootstrap for .${this.tld}.`,
-        url: icannLookupUrl,
-      };
+      return this.checkViaDnsFallback(domain, icannLookupUrl, context);
     }
 
     const endpoint = `${baseUrl}/domain/${encodeURIComponent(domain)}`;
@@ -244,6 +237,53 @@ export class RdapDomainChecker implements PlatformChecker {
       status: 'uncertain',
       method: this.method,
       summary: `Ambiguous RDAP response for ${domain} (HTTP ${response.status}).`,
+      url: icannLookupUrl,
+    };
+  }
+
+  private async checkViaDnsFallback(
+    domain: string,
+    icannLookupUrl: string,
+    context: CheckerContext,
+  ): Promise<RawCheckResult> {
+    const dohUrl = `https://dns.google/resolve?name=${encodeURIComponent(domain)}&type=NS`;
+    try {
+      const res = await context.fetchFn(dohUrl, {
+        method: 'GET',
+        headers: { Accept: 'application/dns-json' },
+        signal: context.signal,
+      });
+
+      if (res.status === 200) {
+        const data = (await res.json()) as {
+          Status?: unknown;
+          Answer?: unknown;
+        };
+        if (
+          data?.Status === 0 &&
+          Array.isArray(data.Answer) &&
+          data.Answer.length > 0
+        ) {
+          return {
+            platformId: this.id,
+            platformName: this.name,
+            status: 'taken',
+            method: 'dns',
+            summary: `${domain} has active DNS NS records (RDAP unavailable for .${this.tld}).`,
+            url: icannLookupUrl,
+          };
+        }
+      }
+    } catch {
+      // Fall through to uncertain
+    }
+
+    return {
+      platformId: this.id,
+      platformName: this.name,
+      status: 'uncertain',
+      method: 'dns',
+      summary: `No authoritative RDAP service for .${this.tld}, and no active DNS NS records observed. Verify manually.`,
       url: icannLookupUrl,
     };
   }

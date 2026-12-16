@@ -65,18 +65,45 @@ describe('RdapDomainChecker', () => {
     expect(result?.status).toBe('likely_available');
   });
 
-  it('returns uncertain when TLD is missing from IANA bootstrap', async () => {
-    const fetchFn = vi.fn().mockResolvedValue(
-      new Response(JSON.stringify(MOCK_BOOTSTRAP), { status: 200 }),
-    );
+  it('uses DNS fallback when TLD is missing from IANA bootstrap (taken when NS exists, uncertain otherwise)', async () => {
+    const fetchTaken = vi.fn().mockImplementation((url: string) => {
+      if (url.includes('data.iana.org')) {
+        return Promise.resolve(
+          new Response(JSON.stringify(MOCK_BOOTSTRAP), { status: 200 }),
+        );
+      }
+      return Promise.resolve(
+        new Response(
+          JSON.stringify({ Status: 0, Answer: [{ data: 'ns1.example.io.' }] }),
+          { status: 200 },
+        ),
+      );
+    });
 
-    const checker = new RdapDomainChecker('ai', new RdapBootstrapResolver());
-    const [result] = await new CheckOrchestrator([checker], { fetchFn }).run(
-      'askless',
-    );
+    const checker1 = new RdapDomainChecker('io', new RdapBootstrapResolver());
+    const [resTaken] = await new CheckOrchestrator([checker1], {
+      fetchFn: fetchTaken,
+    }).run('example');
+    expect(resTaken?.status).toBe('taken');
+    expect(resTaken?.method).toBe('dns');
 
-    expect(result?.status).toBe('uncertain');
-    expect(result?.summary).toContain('No authoritative RDAP service');
+    const fetchNx = vi.fn().mockImplementation((url: string) => {
+      if (url.includes('data.iana.org')) {
+        return Promise.resolve(
+          new Response(JSON.stringify(MOCK_BOOTSTRAP), { status: 200 }),
+        );
+      }
+      return Promise.resolve(
+        new Response(JSON.stringify({ Status: 3 }), { status: 200 }),
+      );
+    });
+
+    const checker2 = new RdapDomainChecker('io', new RdapBootstrapResolver());
+    const [resUncertain] = await new CheckOrchestrator([checker2], {
+      fetchFn: fetchNx,
+    }).run('askless');
+    expect(resUncertain?.status).toBe('uncertain');
+    expect(resUncertain?.method).toBe('dns');
   });
 
   it('returns uncertain on invalid DNS label without fetching', async () => {
