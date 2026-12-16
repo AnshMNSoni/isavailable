@@ -56,27 +56,28 @@ Every result includes the **checking method** (`RDAP`, `Direct API`, `Search API
 
 `isavailable` targets **Chromium Manifest V3** browsers (Google Chrome, Microsoft Edge, Brave, Arc, Vivaldi).
 
-### 1. Build the Extension
+### Option A: Download Pre-Built Extension (No Git / No Terminal)
+
+1. Download the latest `isavailable-v*.zip` from the [**GitHub Releases**](https://github.com/AnshMNSoni/isavailable/releases/latest) page.
+2. Unzip the downloaded file to a folder on your computer.
+3. Open your browser's extensions page:
+   - Chrome / Arc: `chrome://extensions`
+   - Edge: `edge://extensions`
+   - Brave: `brave://extensions`
+4. Toggle **Developer mode** ON (top-right corner).
+5. Click **Load unpacked** and select the unzipped folder.
+6. Pin **isavailable** to your toolbar, click the icon, enter a project name (e.g. `askless`), and press **Check**.
+
+### Option B: Build from Source
 
 ```bash
-git clone https://github.com/anshmnsoni/isavailable.git
+git clone https://github.com/AnshMNSoni/isavailable.git
 cd isavailable
 npm install
 npm run build
 ```
 
-This outputs the ready-to-load extension bundle into the `dist/` folder.
-
-### 2. Load into Chrome / Edge / Brave / Arc
-
-1. Open your browser's extensions page:
-   - Chrome / Arc: `chrome://extensions`
-   - Edge: `edge://extensions`
-   - Brave: `brave://extensions`
-2. Toggle **Developer mode** ON (top-right corner).
-3. Click **Load unpacked**.
-4. Select the **`dist/`** directory inside the `isavailable` project folder.
-5. Pin **isavailable** to your browser toolbar, click the icon, type a project name (e.g. `askless`), and press **Check**.
+Then follow steps 3–6 above and select the generated **`dist/`** directory.
 
 > **Updating after code changes:** Run `npm run build` again and click the **Reload** (`↻`) button on the `isavailable` card in `chrome://extensions`.
 
