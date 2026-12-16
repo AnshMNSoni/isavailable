@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "isavailable",
+  "version": "0.1.0",
+  "description": "Open-source project name availability checker across domains, GitHub, npm, PyPI, Wikipedia, and social platforms.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "isavailable",
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "permissions": [],
+  "host_permissions": [
+    "https://data.iana.org/*",
+    "https://rdap.verisign.com/*",
+    "https://rdap.publicinterestregistry.org/*",
+    "https://pubapi.registry.google/*",
+    "https://rdap.identitydigital.services/*",
+    "https://api.github.com/*",
+    "https://registry.npmjs.org/*",
+    "https://pypi.org/*",
+    "https://en.wikipedia.org/*"
+  ]
+}

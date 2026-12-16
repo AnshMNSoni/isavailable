@@ -1,0 +1,19 @@
+{
+  "name": "isavailable",
+  "version": "0.1.0",
+  "description": "Open-source browser extension to check project-name availability across domains, GitHub, package registries, Wikipedia, and social platforms.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2",
+    "vite": "^6.0.3",
+    "vitest": "^2.1.8"
+  }
+}

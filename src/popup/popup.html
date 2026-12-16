@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>isavailable</title>
+    <link rel="stylesheet" href="./popup.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <div class="brand">
+          <img src="/icons/icon48.png" alt="isavailable logo" class="brand-logo" width="22" height="22" />
+          <h1>isavailable</h1>
+          <span class="subtitle">Project Name Checker</span>
+        </div>
+      </header>
+
+      <form id="search-form" class="search-form" autocomplete="off">
+        <input
+          id="name-input"
+          type="text"
+          placeholder="Enter a project name (e.g. askless)"
+          aria-label="Project name"
+          autofocus
+        />
+        <button id="check-btn" type="submit">Check</button>
+      </form>
+
+      <div id="status-bar" class="status-bar" hidden></div>
+
+      <section id="results" class="results" aria-live="polite"></section>
+
+      <footer class="footer">
+        <span>
+          "Likely Available" is not a guarantee &mdash; verify via the links above.
+        </span>
+      </footer>
+    </main>
+    <script type="module" src="./popup.ts"></script>
+  </body>
+</html>
