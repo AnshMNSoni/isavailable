@@ -9,12 +9,12 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Manifest-V3-0969da?style=flat-square" alt="Manifest V3" />
-  <img src="https://img.shields.io/badge/TypeScript-5.7-3178c6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/Vite-6-646cff?style=flat-square&logo=vite&logoColor=white" alt="Vite" />
-  <img src="https://img.shields.io/badge/Vitest-Tested-6e9f18?style=flat-square&logo=vitest&logoColor=white" alt="Vitest" />
-  <img src="https://img.shields.io/badge/Backend-None_(100%25_Client--Side)-1a7f37?style=flat-square" alt="No Backend" />
-  <img src="https://img.shields.io/badge/License-MIT-black?style=flat-square" alt="MIT License" />
+  <img src="https://img.shields.io/badge/Manifest-V3-09090b?style=flat-square" alt="Manifest V3" />
+  <img src="https://img.shields.io/badge/TypeScript-5.7-09090b?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Vite-6-09090b?style=flat-square&logo=vite&logoColor=white" alt="Vite" />
+  <img src="https://img.shields.io/badge/Vitest-Tested-09090b?style=flat-square&logo=vitest&logoColor=white" alt="Vitest" />
+  <img src="https://img.shields.io/badge/Backend-None_(100%25_Client--Side)-09090b?style=flat-square" alt="No Backend" />
+  <img src="https://img.shields.io/badge/License-MIT-09090b?style=flat-square" alt="MIT License" />
 </p>
 
 ---
