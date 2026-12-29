@@ -83,6 +83,35 @@ Then follow steps 3–6 above and select the generated **`dist/`** directory.
 
 ---
 
+## Use as a Claude Skill
+
+You can use the exact same checker engine directly inside **Claude Code** (or any Agent Skills-compatible tool) without opening the browser popup. Requires **Node.js 18+** (no `npm install` needed).
+
+### Install
+
+- **From GitHub Releases (no Git needed):** Download `isavailable-skill-v*.zip` from [**GitHub Releases**](https://github.com/AnshMNSoni/isavailable/releases/latest) and unzip the `isavailable/` folder into:
+  - Global (all projects): `~/.claude/skills/isavailable/`
+  - Single project: `.claude/skills/isavailable/`
+- **From source:** Copy `skills/isavailable/` from this repository into `~/.claude/skills/isavailable/` (or `.claude/skills/isavailable/`).
+
+### Daily Usage
+
+Ask Claude naturally (*"is the name `askless` available?"*) or invoke it directly:
+
+```text
+/isavailable askless asklessapp getaskless
+```
+
+You can also run the bundled script directly in your terminal:
+
+```bash
+node ~/.claude/skills/isavailable/scripts/check.mjs askless asklessapp
+# Or structured JSON output:
+node ~/.claude/skills/isavailable/scripts/check.mjs askless --json
+```
+
+---
+
 ## Developer Guide
 
 ### Scripts
@@ -93,6 +122,7 @@ Then follow steps 3–6 above and select the generated **`dist/`** directory.
 | `npm run test:watch` | Run Vitest in watch mode while developing. |
 | `npm run typecheck` | Run strict TypeScript typechecking (`tsc --noEmit`). |
 | `npm run build` | Typecheck and bundle the Manifest V3 extension into `dist/`. |
+| `npm run build:skill` | Bundle the standalone Claude Skill script into `skills/isavailable/scripts/check.mjs`. |
 
 ### Project Architecture
 

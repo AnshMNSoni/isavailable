@@ -30,3 +30,6 @@ jobs:
 
       - name: Build extension
         run: npm run build
+
+      - name: Build Claude skill
+        run: npm run build:skill
